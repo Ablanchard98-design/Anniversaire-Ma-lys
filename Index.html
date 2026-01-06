@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une surprise se prépare…</title>
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box}
+
+/* GLOBAL */
+body{
+  font-family:'Segoe UI', Arial, sans-serif;
+  scroll-behavior:smooth;
+  background:#f9f1e7;
+}
+
+section{
+  min-height:100vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  padding:40px 20px;
+}
+
+.bg{
+  position:absolute;
+  inset:0;
+  background-size:cover;
+  background-position:center;
+  filter:brightness(0.65);
+  z-index:-1;
+}
+
+.content{
+  max-width:900px;
+}
+
+h1,h2{
+  font-family:cursive;
+  text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+}
+
+h1{font-size:3em}
+h2{font-size:2.4em}
+
+p{
+  font-size:1.2em;
+  line-height:1.5;
+  text-shadow:1px 1px 3px rgba(0,0,0,0.6);
+  margin-top:15px;
+}
+
+/* INDICES */
+.indice-btn{
+  position:absolute;
+  bottom:25px;
+  right:25px;
+  background:#ffcc33;
+  border:none;
+  padding:12px 18px;
+  border-radius:50px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.4);
+  transition:.3s;
+}
+.indice-btn:hover{
+  background:#ffd966;
+  transform:scale(1.05);
+}
+
+.tooltip{
+  display:none;
+  position:absolute;
+  bottom:80px;
+  right:25px;
+  background:rgba(0,0,0,0.85);
+  padding:15px;
+  border-radius:10px;
+  text-align:left;
+  font-size:0.95em;
+  max-width:260px;
+}
+.tooltip.show{display:block}
+
+/* ELEMENTS CHIFFRÉS */
+.elements span{
+  display:inline-block;
+  margin:5px;
+  padding:10px 14px;
+  background:rgba(255,255,255,0.35);
+  border-radius:8px;
+  opacity:0;
+  transition:.5s;
+}
+.elements span.show{opacity:1}
+.elements span:hover{transform:scale(1.2)}
+
+.time{
+  font-size:3em;
+  margin-top:25px;
+  letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  h1{font-size:2.3em}
+  h2{font-size:2em}
+  p{font-size:1.05em}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCUEIL -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1505761671935-60b3a7427bad');"></div>
+  <div class="content">
+    <h1>Barcelone vous attend…</h1>
+    <p>… mais il y a un secret à découvrir.<br>Observe bien, chaque détail compte.</p>
+  </div>
+</section>
+
+<!-- HEURE ALLER -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');"></div>
+  <div class="content">
+    <h2>Il y a des moments qui ne s’écrivent pas</h2>
+    <p>Certains préfèrent les horloges classiques.<br>D’autres aiment quand le temps s’additionne.</p>
+    <div class="time" id="time1"></div>
+  </div>
+  <button class="indice-btn" onclick="toggle('i1')">💡 Indice</button>
+  <div class="tooltip" id="i1">
+    1. Ce qui est séparé mérite parfois d’être réuni<br>
+    2. 13 et 40 ne sont pas des concurrents<br>
+    3. Une horloge t’aiderait
+  </div>
+</section>
+
+<!-- JOUR -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');"></div>
+  <div class="content">
+    <h2>Tous les départs ont un jour</h2>
+    <p>Certains arrivent trop tôt. D’autres trop tard.<br>Il y a ceux qui tombent juste.</p>
+    <div class="elements" id="day"></div>
+  </div>
+  <button class="indice-btn" onclick="toggle('i2')">💡 Indice</button>
+  <div class="tooltip" id="i2">
+    1. Parfois, il faut compter ce qui se répète<br>
+    2. Deux fois douze<br>
+    3. Un calendrier aide souvent
+  </div>
+</section>
+
+<!-- MOIS -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1');"></div>
+  <div class="content">
+    <h2>Le cœur de l’été</h2>
+    <p>Quand le soleil est au plus haut.</p>
+    <div class="elements" id="month"></div>
+  </div>
+  <button class="indice-btn" onclick="toggle('i3')">💡 Indice</button>
+  <div class="tooltip" id="i3">
+    1. Le mois le plus estival<br>
+    2. Entre juillet et septembre<br>
+    3. Huit
+  </div>
+</section>
+
+<!-- RETOUR JOUR -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1500534623283-312aade485b7');"></div>
+  <div class="content">
+    <h2>Tout revient…</h2>
+    <p>Légèrement plus loin que le départ.</p>
+    <div class="elements" id="returnDay"></div>
+  </div>
+  <button class="indice-btn" onclick="toggle('i4')">💡 Indice</button>
+  <div class="tooltip" id="i4">
+    1. Un peu après le début<br>
+    2. Compte bien<br>
+    3. La fin se cache ici
+  </div>
+</section>
+
+<!-- RETOUR HEURE -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');"></div>
+  <div class="content">
+    <h2>Quand tout est parfaitement aligné</h2>
+    <p>Ni plus, ni moins.</p>
+    <div class="time" id="time2"></div>
+  </div>
+  <button class="indice-btn" onclick="toggle('i5')">💡 Indice</button>
+  <div class="tooltip" id="i5">
+    1. L’aiguille est droite<br>
+    2. Rien ne dépasse<br>
+    3. 13 heures pile
+  </div>
+</section>
+
+<!-- COMPLICITÉ -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429');"></div>
+  <div class="content">
+    <h2>Deux complices prêts pour l’aventure…</h2>
+    <p>… mais chut, le secret n’est pas encore révélé aux autres.</p>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section>
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba');"></div>
+  <div class="content">
+    <h1>Si tu as compris,<br>dis-nous tout au plus tôt…<br>le temps est compté !</h1>
+  </div>
+</section>
+
+<script>
+function toggle(id){
+  document.getElementById(id).classList.toggle("show");
+}
+
+function fill(id, count, symbol){
+  const el=document.getElementById(id);
+  for(let i=0;i<count;i++){
+    const s=document.createElement("span");
+    s.innerText=symbol;
+    el.appendChild(s);
+    setTimeout(()=>s.classList.add("show"), i*80);
+  }
+}
+
+setTimeout(()=>document.getElementById("time1").innerText="13:40",1200);
+setTimeout(()=>document.getElementById("time2").innerText="13:00",1200);
+
+fill("day",24,"•");
+fill("month",8,"★");
+fill("returnDay",27,"~");
+</script>
+
+</body>
+</html>
